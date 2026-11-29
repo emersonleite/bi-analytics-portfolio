@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Data & Databases
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+
+# Power BI temp / cache
+*.pbix.tmp
+~$*.pbix
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
