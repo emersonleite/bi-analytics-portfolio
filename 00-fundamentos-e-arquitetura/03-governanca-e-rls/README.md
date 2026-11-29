@@ -1,8 +1,15 @@
-# 03. Governança de Dados & Row-Level Security (Dias 19 a 21 — 6h)
+# 03. Governança de Dados & Row-Level Security (RLS)
 
-## Objetivo
-Documentar estratégias de segurança em nível de linha (**RLS estático e dinâmico**), controle de acesso no Power BI Service e padrões de nomenclatura de medidas.
+> **Objetivo:** Estabelecer padrões de segurança de acesso, compartilhamento corporativo e governança de modelos semânticos no Power BI Service.
 
-## Entregáveis desta Pasta
-- [ ] Guia passo a passo de configuração de perfis RLS no Power BI Desktop e Service
-- [ ] Tabela de permissões dinâmica vinculada a e-mail de usuário (`USERPRINCIPALNAME()`)
+---
+
+## 📚 Cursos da Alura Relacionados (8h)
+- [ ] **Dias 23–24 (8h):** [Power BI Service: Compartilhamento, Apps e Segurança RLS](https://cursos.alura.com.br/course/power-bi-service-compartilhamento-apps-seguranca-rls) (`COURSE-6767`)
+
+---
+
+## 🛠️ Entregáveis Esperados nesta Pasta
+- [ ] Guia prático e capturas de tela da configuração de **RLS Estático e Dinâmico** (usando `USERPRINCIPALNAME()` em DAX).
+- [ ] Estruturação de Workspaces, publicação de Apps e configuração de atualização agendada (*Scheduled Refresh*).
+- [ ] Checklist de validação de permissões por perfil de usuário (ex: Diretoria vs. Gerente Regional).

@@ -1,7 +1,17 @@
-# Projeto 03 — Operacional, Estoque & Governança RLS (Dias 34 a 38 — 20h)
+# Projeto 03 — Operacional, Giro de Estoque, Pricing & Governança RLS
 
-> **Status:** Em construção | **Link do Dashboard:** *A inserir após publicação*
+> **Objetivo:** Desenvolver um painel operacional para controle de estoque, cobertura, ruptura, análise de margem/pricing e aplicação de segurança de dados por perfil regional (RLS).
 
-## Escopo Técnico
-* **Escopo:** Monitoramento de giro de estoque, cobertura em dias, ruptura, margem por categoria e tabela de preços.
-* **Diferencial:** Navegação por botões/bookmarks, tooltips dinâmicos e **Row-Level Security (RLS)** segregando dados por gerente regional.
+---
+
+## 📚 Cursos da Alura Aplicados neste Projeto
+- [Power BI: análises de negócio com DAX e tabelas virtuais](https://cursos.alura.com.br/course/power-bi-analises-negocio-dax-tabelas-virtuais) (`COURSE-6548` • 10h)
+- [Power BI: criação e customização de dashboards executivos](https://cursos.alura.com.br/course/power-bi-criacao-customizacao-dashboards-executivos) (`COURSE-6744` • 8h)
+- [Power BI Service: Compartilhamento, Apps e Segurança RLS](https://cursos.alura.com.br/course/power-bi-service-compartilhamento-apps-seguranca-rls) (`COURSE-6767` • 8h)
+
+---
+
+## 🛠️ Checklist de Entrega (Dias 42–45 • 18h)
+- [ ] Indicadores operacionais: Giro de Estoque, Dias de Cobertura, Produtos sem Giro (Obsoletos), Markup e Margem por Categoria/SKU.
+- [ ] Design executivo (UX/UI com layout estruturado, navegação por botões/bookmarks e *tooltips* personalizados).
+- [ ] Regras de **Row-Level Security (RLS)** configuradas e testadas por gerente regional/centro de distribuição + documentação final.

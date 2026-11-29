@@ -1,9 +1,17 @@
-# 01. Modelagem Dimensional & Star Schema (Dias 1 a 6 — 24h)
+# 01. Modelagem Dimensional & Star Schema
 
-## Objetivo
-Documentar a transição da modelagem transacional (3FN) para a modelagem analítica (**Star Schema** e **Snowflake**), definindo granularidade de tabelas fato, dimensões conformadas e `dCalendario`.
+> **Objetivo:** Documentar a arquitetura de dados analíticos (OLAP vs. OLTP), diagramas entidade-relacionamento e modelos multidimensionais (Star Schema e Snowflake) que sustentam os painéis de BI.
 
-## Entregáveis desta Pasta
-- [ ] Diagrama conceitual e lógico de um cenário de Vendas/Financeiro
-- [ ] Script DDL criando tabelas `Fato` e `Dimensão`
-- [ ] Notas técnicas sobre *Slowly Changing Dimensions* (SCD Tipo 1 e Tipo 2)
+---
+
+## 📚 Cursos da Alura Relacionados (36h)
+- [ ] **Dias 1–2 (8h):** [Modelagem de dados: desenvolvendo o modelo lógico](https://cursos.alura.com.br/course/modelagem-dados-desenvolvendo-modelo-logico) (`COURSE-3809`)
+- [ ] **Dias 3–4 (8h):** [Modelagem de dados: construindo o modelo físico](https://cursos.alura.com.br/course/modelagem-dados-construindo-modelo-fisico) (`COURSE-3811`)
+- [ ] **Dias 5–9 (20h):** [Engenharia de Dados: MySQL para Modelagem Multidimensional e Data Warehousing](https://cursos.alura.com.br/course/engenharia-de-dados-mysql-para-modelagem-multidimensional-e-data-warehousing) (`COURSE-5573`)
+
+---
+
+## 🛠️ Entregáveis Esperados nesta Pasta
+- [ ] Diagramas visuais (`.png` / `.drawio`) separando **Tabelas Fato** (eventos/métricas) e **Tabelas Dimensão** (contexto/hierarquias).
+- [ ] Scripts DDL (`CREATE TABLE`, chaves primárias, chaves estrangeiras e *Surrogate Keys*) para criação do Data Warehouse.
+- [ ] Documentação de granularidade e regras de *Slowly Changing Dimensions* (SCD Tipos 1 e 2).
