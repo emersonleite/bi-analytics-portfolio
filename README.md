@@ -7,18 +7,19 @@
 ## 📊 Progresso Geral da Trilha
 
 <!-- PROGRESS_START -->
+
 **Progresso Total:** `0%` (`0 / 180h` concluídas • `0 / 17` tarefas)
 
 `[░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%`
 
-| Fase | Escopo | Carga Horária | Previsão | Status |
-| :--- | :--- | :---: | :---: | :---: |
-| **Fase 1** | Modelagem Dimensional, Data Warehouse & SQL Analítico | 40h | Dias 1–10 | `0%` |
-| **Fase 2** | Power BI Core, Linguagem M, DAX & Governança (RLS) | 56h | Dias 11–24 | `0%` |
-| **Fase 3** | Engenharia de Dados com Python (APIs/ETL) & Qlik Sense | 30h | Dias 25–32 | `0%` |
-| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos | 54h | Dias 33–45 | `0%` |
-<!-- PROGRESS_END -->
----
+| Fase       | Escopo                                                 | Carga Horária |  Previsão  | Status |
+| :--------- | :----------------------------------------------------- | :-----------: | :--------: | :----: |
+| **Fase 1** | Modelagem Dimensional, Data Warehouse & SQL Analítico  |      40h      | Dias 1–10  |  `0%`  |
+| **Fase 2** | Power BI Core, Linguagem M, DAX & Governança (RLS)     |      56h      | Dias 11–24 |  `0%`  |
+| **Fase 3** | Engenharia de Dados com Python (APIs/ETL) & Qlik Sense |      30h      | Dias 25–32 |  `0%`  |
+| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos   |      54h      | Dias 33–45 |  `0%`  |
+
+## <!-- PROGRESS_END -->
 
 ## 🖥️ Ambiente & Arquitetura Resumida
 
@@ -41,7 +42,7 @@
 
 ### Fase 1: Modelagem Dimensional, Data Warehouse & SQL Analítico (40h)
 
-- **Dias 1–2 (8h):** [Modelagem de dados: desenvolvendo o modelo lógico](https://alura.com.br) (`COURSE-3809`) - [ ]
+- **Dias 1–2 (8h):** [Modelagem de dados: desenvolvendo o modelo lógico](https://alura.com.br) (`COURSE-3809`) - [x]
 - **Dias 3–4 (8h):** [Modelagem de dados: construindo o modelo físico](https://alura.com.br) (`COURSE-3811`) - [ ]
 - **Dias 5–9 (20h):** [Engenharia de Dados: MySQL para Modelagem Multidimensional e Data Warehousing](https://alura.com.br) (`COURSE-5573`) - [ ]
 - **Dia 10 (4h):** [Praticando SQL: Common Table Expressions](https://alura.com.br) (`COURSE-4441`) - [ ]
