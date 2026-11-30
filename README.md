@@ -7,16 +7,18 @@
 ## 📊 Progresso Geral da Trilha
 
 <!-- PROGRESS_START -->
+
 **Progresso Total:** `4%` (`8 / 180h` concluídas • `1 / 17` tarefas)
 
 `[█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 4%`
 
-| Fase | Escopo | Carga Horária | Previsão | Status |
-| :--- | :--- | :---: | :---: | :---: |
-| **Fase 1** | Modelagem Dimensional, Data Warehouse & SQL Analítico | 40h | Dias 1–10 | `20%` |
-| **Fase 2** | Power BI Core, Linguagem M, DAX & Governança (RLS) | 56h | Dias 11–24 | `0%` |
-| **Fase 3** | Engenharia de Dados com Python (APIs/ETL) & Qlik Sense | 30h | Dias 25–32 | `0%` |
-| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos | 54h | Dias 33–45 | `0%` |
+| Fase       | Escopo                                                 | Carga Horária |  Previsão  | Status |
+| :--------- | :----------------------------------------------------- | :-----------: | :--------: | :----: |
+| **Fase 1** | Modelagem Dimensional, Data Warehouse & SQL Analítico  |      40h      | Dias 1–10  | `20%`  |
+| **Fase 2** | Power BI Core, Linguagem M, DAX & Governança (RLS)     |      56h      | Dias 11–24 |  `0%`  |
+| **Fase 3** | Engenharia de Dados com Python (APIs/ETL) & Qlik Sense |      30h      | Dias 25–32 |  `0%`  |
+| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos   |      54h      | Dias 33–45 |  `0%`  |
+
 <!-- PROGRESS_END -->
 
 ## 🖥️ Ambiente & Arquitetura Resumida
@@ -33,6 +35,23 @@
 | **01. Intelligence Comercial & Varejo**   | Faturamento, metas, YoY/MoM, ticket médio e Curva ABC          | Python • PostgreSQL • Power BI (DAX)   |   [Ver Docs](./02-projetos-dashboards-powerbi/01-comercial-vendas-varejo/README.md)    |  Dia 36  |
 | **02. Gestão Financeira & DRE Gerencial** | DRE dinâmica, margens, fluxo de caixa e aging de inadimplência | SQL • Power Query (M) • DAX Financeiro | [Ver Docs](./02-projetos-dashboards-powerbi/02-financeiro-dre-inadimplencia/README.md) |  Dia 41  |
 | **03. Operacional, Estoque & Governança** | Giro de estoque, cobertura, pricing e controle de acesso RLS   | Star Schema • Power BI • RLS           | [Ver Docs](./02-projetos-dashboards-powerbi/03-operacional-estoque-pricing/README.md)  |  Dia 45  |
+
+## 🗄️ Bases de Dados Públicas & Armazenamento Local
+
+> **Política de Versionamento (Git):** Arquivos de dados brutos (`.csv`, `.xlsx`, `.parquet`) **não são versionados** no GitHub para manter o repositório leve e limpo (regra já configurada no `.gitignore`). O repositório contém apenas os scripts ETL de ingestão, modelos DDL, documentação e dashboards finais.
+
+### Onde salvar os arquivos localmente
+
+1. Salve os datasets baixados dentro da subpasta `data/` de cada projeto (ex: `02-projetos-dashboards-powerbi/01-comercial-vendas-varejo/data/`).
+2. Para leitura direta pelo Power BI Desktop dentro da VM Windows, copie os arquivos necessários para a pasta compartilhada `./shared-files` do ambiente Docker (`\\host.lan\Data` no Windows).
+
+### Fontes de Dados por Projeto
+
+| Projeto                       | Dataset Público                                 | Fonte / Link Direto                                                                          | Escopo Utilizado                                                                                                  |
+| :---------------------------- | :---------------------------------------------- | :------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| **01. Comercial & Varejo**    | Brazilian E-Commerce Public Dataset (Olist)     | [Acessar no Kaggle](https://kaggle.com)                                                      | ~100 mil pedidos reais (9 tabelas relacionais) para modelagem Star Schema, YoY, MoM, Ticket Médio e Curva ABC.    |
+| **02. Financeiro & DRE**      | Financial Sample Workbook + Credit Risk Dataset | [Microsoft Learn (Direto)](https://microsoft.com) • [Kaggle Receivables](https://kaggle.com) | Plano de contas gerencial, DRE matricial em DAX, margens, análise vertical/horizontal e _aging_ de inadimplência. |
+| **03. Operacional & Estoque** | DataCo Smart Supply Chain Dataset               | [Acessar no Kaggle](https://kaggle.com)                                                      | Custos, pricing, giro de estoque, cobertura por centro de distribuição e regras de acesso regional (RLS).         |
 
 ---
 
