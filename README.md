@@ -7,19 +7,17 @@
 ## 📊 Progresso Geral da Trilha
 
 <!-- PROGRESS_START -->
+**Progresso Total:** `4%` (`8 / 180h` concluídas • `1 / 17` tarefas)
 
-**Progresso Total:** `0%` (`0 / 180h` concluídas • `0 / 17` tarefas)
+`[█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 4%`
 
-`[░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%`
-
-| Fase       | Escopo                                                 | Carga Horária |  Previsão  | Status |
-| :--------- | :----------------------------------------------------- | :-----------: | :--------: | :----: |
-| **Fase 1** | Modelagem Dimensional, Data Warehouse & SQL Analítico  |      40h      | Dias 1–10  |  `0%`  |
-| **Fase 2** | Power BI Core, Linguagem M, DAX & Governança (RLS)     |      56h      | Dias 11–24 |  `0%`  |
-| **Fase 3** | Engenharia de Dados com Python (APIs/ETL) & Qlik Sense |      30h      | Dias 25–32 |  `0%`  |
-| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos   |      54h      | Dias 33–45 |  `0%`  |
-
-## <!-- PROGRESS_END -->
+| Fase | Escopo | Carga Horária | Previsão | Status |
+| :--- | :--- | :---: | :---: | :---: |
+| **Fase 1** | Modelagem Dimensional, Data Warehouse & SQL Analítico | 40h | Dias 1–10 | `20%` |
+| **Fase 2** | Power BI Core, Linguagem M, DAX & Governança (RLS) | 56h | Dias 11–24 | `0%` |
+| **Fase 3** | Engenharia de Dados com Python (APIs/ETL) & Qlik Sense | 30h | Dias 25–32 | `0%` |
+| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos | 54h | Dias 33–45 | `0%` |
+<!-- PROGRESS_END -->
 
 ## 🖥️ Ambiente & Arquitetura Resumida
 
