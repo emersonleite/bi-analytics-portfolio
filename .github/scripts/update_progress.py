@@ -4,13 +4,14 @@ from pathlib import Path
 README_PATH = Path("README.md")
 
 PHASES = [
-    ("Fase 1", "### Fase 1:", 40),
-    ("Fase 2", "### Fase 2:", 56),
+    ("Fase 1", "### Fase 1:", 72),
+    ("Fase 2", "### Fase 2:", 24),
     ("Fase 3", "### Fase 3:", 30),
     ("Fase 4", "### Fase 4:", 54),
 ]
 
-TASK_PATTERN = re.compile(r"\[(?P<done>[ xX])\].*?\((?P<hours>\d+)h\)|\((?P<hours_before>\d+)h\).*?\[(?P<done_after>[ xX])\]")
+CHECKBOX_PATTERN = re.compile(r"\[(?P<done>[ xX])\]")
+HOURS_PATTERN = re.compile(r"\((?P<hours>\d+(?:\.\d+)?)h\)")
 
 
 def make_bar(pct: int, width: int = 30) -> str:
@@ -27,11 +28,12 @@ def parse_section(text: str):
     for line in text.splitlines():
         if "[ ]" not in line and "[x]" not in line and "[X]" not in line:
             continue
-        m = TASK_PATTERN.search(line)
-        if not m:
+        checkbox = CHECKBOX_PATTERN.search(line)
+        hours_match = HOURS_PATTERN.search(line)
+        if not checkbox or not hours_match:
             continue
-        done_flag = m.group("done") or m.group("done_after")
-        hours = int(m.group("hours") or m.group("hours_before"))
+        done_flag = checkbox.group("done")
+        hours = float(hours_match.group("hours"))
         total_tasks += 1
         total_hours += hours
         if done_flag.lower() == "x":
@@ -62,7 +64,7 @@ def main():
         section = content[start:end]
 
         d_tasks, t_tasks, d_hours, t_hours = parse_section(section)
-        denom = t_hours if t_hours > 0 else expected_hours
+        denom = expected_hours
         pct = round((d_hours / denom) * 100) if denom else 0
 
         total_done_tasks += d_tasks
@@ -74,16 +76,22 @@ def main():
     overall_pct = round((total_done_hours / total_all_hours) * 100) if total_all_hours else 0
     bar = make_bar(overall_pct)
 
+    def format_hours(value: float) -> str:
+        return str(int(value)) if value.is_integer() else str(value).rstrip("0").rstrip(".")
+
+    done_hours_text = format_hours(total_done_hours)
+    all_hours_text = format_hours(total_all_hours)
+
     new_block = f"""<!-- PROGRESS_START -->
-**Progresso Total:** `{overall_pct}%` (`{total_done_hours} / {total_all_hours}h` concluídas • `{total_done_tasks} / {total_all_tasks}` tarefas)
+**Progresso Total:** `{overall_pct}%` (`{done_hours_text} / {all_hours_text}h` concluídas • `{total_done_tasks} / {total_all_tasks}` tarefas)
 
 `{bar}`
 
 | Fase | Escopo | Carga Horária | Previsão | Status |
 | :--- | :--- | :---: | :---: | :---: |
-| **Fase 1** | Modelagem Dimensional, Data Warehouse & SQL Analítico | 40h | Dias 1–10 | `{phase_pcts[0]}%` |
-| **Fase 2** | Power BI Core, Linguagem M, DAX & Governança (RLS) | 56h | Dias 11–24 | `{phase_pcts[1]}%` |
-| **Fase 3** | Engenharia de Dados com Python (APIs/ETL) & Qlik Sense | 30h | Dias 25–32 | `{phase_pcts[2]}%` |
+| **Fase 1** | Power BI Core, DAX & Analytics (`[DSA]` — 20 Capítulos) | 72h | Dias 1–18 | `{phase_pcts[0]}%` |
+| **Fase 2** | Modelagem Dimensional & SQL Analítico (`[Externo]`) | 24h | Dias 19–24 | `{phase_pcts[1]}%` |
+| **Fase 3** | DAX Avançado, RLS, Python ETL & Qlik (`[Externo]`) | 30h | Dias 25–32 | `{phase_pcts[2]}%` |
 | **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos | 54h | Dias 33–45 | `{phase_pcts[3]}%` |
 <!-- PROGRESS_END -->"""
 

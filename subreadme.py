@@ -1,167 +1,357 @@
+from __future__ import annotations
+
+import argparse
 from pathlib import Path
 
-SUBREADMES = {
-    "00-fundamentos-e-arquitetura/01-modelagem-dimensional-star-schema/README.md": """# 01. Modelagem Dimensional & Star Schema
 
-> **Objetivo:** Documentar a arquitetura de dados analíticos (OLAP vs. OLTP), diagramas entidade-relacionamento e modelos multidimensionais (Star Schema e Snowflake) que sustentam os painéis de BI.
+ROOT = Path(__file__).resolve().parent
 
----
+MANAGED_ROOTS = (
+    "00-fundamentos-e-arquitetura",
+    "01-etl-e-engenharia-bi",
+    "02-projetos-dashboards-powerbi",
+)
 
-## 📚 Cursos da Alura Relacionados (36h)
-- [ ] **Dias 1–2 (8h):** [Modelagem de dados: desenvolvendo o modelo lógico](https://cursos.alura.com.br/course/modelagem-dados-desenvolvendo-modelo-logico) (`COURSE-3809`)
-- [ ] **Dias 3–4 (8h):** [Modelagem de dados: construindo o modelo físico](https://cursos.alura.com.br/course/modelagem-dados-construindo-modelo-fisico) (`COURSE-3811`)
-- [ ] **Dias 5–9 (20h):** [Engenharia de Dados: MySQL para Modelagem Multidimensional e Data Warehousing](https://cursos.alura.com.br/course/engenharia-de-dados-mysql-para-modelagem-multidimensional-e-data-warehousing) (`COURSE-5573`)
+MAIN_READMES = {
+    "00-fundamentos-e-arquitetura/README.md": """# Fase 1 e Fundamentos
 
----
+Esta área reúne a trilha principal de Power BI e os fundamentos técnicos usados nas fases seguintes.
 
-## 🛠️ Entregáveis Esperados nesta Pasta
-- [ ] Diagramas visuais (`.png` / `.drawio`) separando **Tabelas Fato** (eventos/métricas) e **Tabelas Dimensão** (contexto/hierarquias).
-- [ ] Scripts DDL (`CREATE TABLE`, chaves primárias, chaves estrangeiras e *Surrogate Keys*) para criação do Data Warehouse.
-- [ ] Documentação de granularidade e regras de *Slowly Changing Dimensions* (SCD Tipos 1 e 2).
+## Estrutura
+
+- [`00-trilha-power-bi-dsa/`](./00-trilha-power-bi-dsa/) — trilha Microsoft Power BI da Data Science Academy.
+- [`01-modelagem-dimensional-star-schema/`](./01-modelagem-dimensional-star-schema/) — modelagem dimensional e Star Schema.
+- [`02-sql-avancado-e-performance/`](./02-sql-avancado-e-performance/) — SQL analítico e performance.
+- [`03-dax-governanca-rls/`](./03-dax-governanca-rls/) — DAX avançado, governança e RLS.
+
+## Critério de conclusão
+
+- [ ] Conteúdos da trilha estudados.
+- [ ] Laboratórios e mini-projetos executados.
+- [ ] Evidências técnicas registradas.
+- [ ] Conhecimentos aplicados nos projetos finais.
 """,
 
-    "00-fundamentos-e-arquitetura/02-sql-avancado-e-performance/README.md": """# 02. SQL Avançado & Performance Analítica
+    "01-etl-e-engenharia-bi/README.md": """# Engenharia de Dados e Integrações
 
-> **Objetivo:** Reunir consultas analíticas otimizadas, *Views* de consumo para BI e técnicas de performance que evitam processamento pesado dentro das ferramentas de visualização.
+Esta pasta reúne os temas técnicos que sustentam os pipelines e a preparação dos dados.
 
----
+## Estrutura
 
-## 📚 Cursos da Alura Relacionados (24h)
-- [ ] **Dias 5–9 (20h):** [Engenharia de Dados: MySQL para Modelagem Multidimensional e Data Warehousing](https://cursos.alura.com.br/course/engenharia-de-dados-mysql-para-modelagem-multidimensional-e-data-warehousing) (`COURSE-5573`) *(Módulos de Consultas Analíticas, KPIs e Performance)*
-- [ ] **Dia 10 (4h):** [Praticando SQL: Common Table Expressions](https://cursos.alura.com.br/course/sql-common-table-expressions) (`COURSE-4441`)
+- [`01-pipeline-python-apis/`](./01-pipeline-python-apis/) — APIs REST, Python, Pandas e SQLAlchemy.
+- [`02-power-query-m-avancado/`](./02-power-query-m-avancado/) — Power Query M e fundamentos de carga no Qlik Sense.
 
----
+## Entregáveis
 
-## 🛠️ Entregáveis Esperados nesta Pasta
-- [ ] Consultas modularizadas utilizando **CTEs** (`WITH`) simples e múltiplas.
-- [ ] Cálculos analíticos avançados com **Window Functions** (`RANK`, `DENSE_RANK`, `LAG`, `LEAD`, acumulados e médias móveis).
-- [ ] Scripts de criação de **Views** otimizadas e análise de planos de execução (`EXPLAIN`) / indexação.
+- [ ] Pipelines ETL reproduzíveis.
+- [ ] Transformações documentadas.
+- [ ] Conexões com bancos locais.
+- [ ] Scripts separados entre extração, transformação e carga.
 """,
 
-    "00-fundamentos-e-arquitetura/03-governanca-e-rls/README.md": """# 03. Governança de Dados & Row-Level Security (RLS)
+    "02-projetos-dashboards-powerbi/README.md": """# Projetos de Portfólio
 
-> **Objetivo:** Estabelecer padrões de segurança de acesso, compartilhamento corporativo e governança de modelos semânticos no Power BI Service.
+Esta pasta contém os três projetos finais planejados no cronograma.
 
----
+## Projetos
 
-## 📚 Cursos da Alura Relacionados (8h)
-- [ ] **Dias 23–24 (8h):** [Power BI Service: Compartilhamento, Apps e Segurança RLS](https://cursos.alura.com.br/course/power-bi-service-compartilhamento-apps-seguranca-rls) (`COURSE-6767`)
+- [`01-comercial-vendas-varejo/`](./01-comercial-vendas-varejo/) — comercial, varejo e Curva ABC.
+- [`02-financeiro-dre-inadimplencia/`](./02-financeiro-dre-inadimplencia/) — DRE, margens e inadimplência.
+- [`03-operacional-estoque-pricing/`](./03-operacional-estoque-pricing/) — estoque, pricing e RLS.
 
----
+Cada projeto deve conter:
 
-## 🛠️ Entregáveis Esperados nesta Pasta
-- [ ] Guia prático e capturas de tela da configuração de **RLS Estático e Dinâmico** (usando `USERPRINCIPALNAME()` em DAX).
-- [ ] Estruturação de Workspaces, publicação de Apps e configuração de atualização agendada (*Scheduled Refresh*).
-- [ ] Checklist de validação de permissões por perfil de usuário (ex: Diretoria vs. Gerente Regional).
+- [ ] Arquitetura e origem dos dados.
+- [ ] Scripts de ingestão ou preparação.
+- [ ] Modelo semântico.
+- [ ] Medidas DAX relevantes.
+- [ ] Dashboard publicado.
+- [ ] Documentação técnica e evidências.
+""",
+}
+
+SUB_READMES = {
+    "00-fundamentos-e-arquitetura/00-trilha-power-bi-dsa/README.md": """# Trilha Microsoft Power BI — DSA
+
+> Referência principal da Fase 1. Dias 1–18, com carga de 72 horas.
+
+## Conteúdo completo
+
+Consulte [`docs/power-bi-dsa-trilha.md`](../../docs/power-bi-dsa-trilha.md) para a relação detalhada dos 20 capítulos, tipos de conteúdo, status e durações.
+
+## Distribuição
+
+- Dias 1–4: instalação, interface, modelagem e DAX básico.
+- Dias 5–10: mini-projetos de marketing, comercial, RH, logística e finanças.
+- Dias 11–13: contabilidade e mercado de ações.
+- Dias 14–16: estatística, limpeza, Linguagem M, bancos de dados e SQL Analytics.
+- Dias 17–18: Machine Learning, detecção de anomalias, séries temporais e Power Platform.
+
+## Evidências
+
+- [ ] Dashboard do Lab 1 — Vendas Globais.
+- [ ] Dashboard do Lab 2 — Vendas e Margem.
+- [ ] Mini-projetos 1–6.
+- [ ] Laboratórios 3–10.
+- [ ] Avaliação final e certificado.
 """,
 
-    "01-etl-e-engenharia-bi/01-pipeline-python-apis/README.md": """# 01. Pipelines ETL com Python & APIs REST
+    "00-fundamentos-e-arquitetura/01-modelagem-dimensional-star-schema/README.md": """# 01. Modelagem Dimensional e Star Schema
 
-> **Objetivo:** Demonstrar capacidade de engenharia de software aplicada a dados: ingestão automatizada via APIs externas, limpeza/padronização e carga estruturada em banco SQL.
+## Escopo
 
----
+- Dias 19–21 da trilha principal.
+- Fatos, dimensões, granularidade e relações.
+- Star Schema versus Snowflake.
+- Surrogate keys e Slowly Changing Dimensions.
+- DDL físico do Projeto 01 no PostgreSQL.
 
-## 📚 Cursos da Alura Relacionados (20h)
-- [ ] **Dias 25–26 (8h):** [Python e APIs: conhecendo a biblioteca Requests](https://cursos.alura.com.br/course/python-apis-conhecendo-biblioteca-requests) (`COURSE-3053`)
-- [ ] **Dias 27–29 (12h):** [SQLAlchemy com Python: modelagem e consultas para análise de dados](https://cursos.alura.com.br/course/python-sql-integrando-banco-consultas) (`COURSE-5392`)
+## Entregáveis
 
----
-
-## 🛠️ Entregáveis Esperados nesta Pasta
-- [ ] Scripts Python modulares para extração de dados via requisições HTTP/REST (`requests`) com tratamento de paginação e erros.
-- [ ] Pipeline de transformação e sanitização de dados com **Pandas**.
-- [ ] Camada de persistência em banco relacional (PostgreSQL/MySQL) usando **SQLAlchemy** com gestão segura de credenciais (`.env`).
+- [ ] Diagrama Entidade-Relacionamento.
+- [ ] Diagrama Star Schema.
+- [ ] Documentação de granularidade.
+- [ ] Scripts DDL das tabelas fato e dimensão.
+- [ ] Definição das dimensões de calendário e SCD.
 """,
 
-    "01-etl-e-engenharia-bi/02-power-query-m-avancado/README.md": """# 02. Power Query (Linguagem M) & Ecossistema Qlik
+    "00-fundamentos-e-arquitetura/02-sql-avancado-e-performance/README.md": """# 02. SQL Avançado e Performance
 
-> **Objetivo:** Documentar transformações de dados no editor do Power Query, scripts reutilizáveis em linguagem M e fundamentos de carga SQL no ecossistema Qlik Sense.
+## Escopo
 
----
+- Dias 22–24 da trilha principal.
+- Common Table Expressions.
+- Subqueries analíticas.
+- Window Functions.
+- Funções de deslocamento e acumulados.
 
-## 📚 Cursos da Alura Relacionados (18h)
-- [ ] **Dias 11–12 (8h):** [Power Query: transformar e preparar dados para análises no Power BI](https://cursos.alura.com.br/course/power-query-no-power-bi-limpeza-transformacao-e-preparacao-de-dados) (`COURSE-6066`)
-- [ ] **Dias 30–32 (10h):** [Qlik Sense: conexões SQL](https://cursos.alura.com.br/course/qlik-sense-conexoes-sql) (`COURSE-2412`)
+## Entregáveis
 
----
-
-## 🛠️ Entregáveis Esperados nesta Pasta
-- [ ] Script em **Linguagem M** para geração dinâmica de **Tabela Dimensão Calendário (`dCalendario`)** com feriados e colunas temporais.
-- [ ] Funções customizadas e parametrização de conexões no Power Query.
-- [ ] Notas técnicas sobre extração SQL e modelo associativo no Qlik Sense.
+- [ ] CTEs simples e recursivas.
+- [ ] Consultas com `ROW_NUMBER`, `RANK` e `DENSE_RANK`.
+- [ ] Consultas com `LAG`, `LEAD` e `SUM() OVER`.
+- [ ] Consultas aplicadas a análises YoY e MoM.
+- [ ] Comparação de planos de execução quando aplicável.
 """,
 
-    "02-projetos-dashboards-powerbi/01-comercial-vendas-varejo/README.md": """# Projeto 01 — Intelligence Comercial & Performance de Varejo
+    "00-fundamentos-e-arquitetura/03-dax-governanca-rls/README.md": """# 03. DAX Avançado e Governança
 
-> **Objetivo:** Entregar uma solução ponta a ponta (Python + PostgreSQL + Power BI) para acompanhamento executivo de vendas, metas, sazonalidade e classificação de portfólio (Curva ABC).
+## Escopo
 
----
+- Dias 25–27 da trilha principal.
+- Contextos de linha e filtro.
+- `CALCULATE` e iteradores.
+- Tabelas virtuais.
+- Workspaces, apps e Row-Level Security.
 
-## 📚 Cursos da Alura Aplicados neste Projeto
-- [Power BI: modelagem de dados e relatórios interativos](https://cursos.alura.com.br/course/power-bi-modelagem-de-dados-e-relacionamentos) (`COURSE-6067` • 6h)
-- [Power BI e DAX: modelagem e criação de medidas](https://cursos.alura.com.br/course/power-bi-dax-modelagem-criacao-medidas) (`COURSE-6451` • 8h)
-- [DAX Avançado: Inteligência Temporal e Métricas de Negócio](https://cursos.alura.com.br/course/dax-avancado-inteligencia-temporal-metricas-negocio) (`COURSE-6476` • 8h)
-- [Power BI: análises de negócio com DAX e tabelas virtuais](https://cursos.alura.com.br/course/power-bi-analises-negocio-dax-tabelas-virtuais) (`COURSE-6548` • 10h)
+## Entregáveis
 
----
-
-## 🛠️ Checklist de Entrega (Dias 33–36 • 18h)
-- [ ] Pipeline Python ingerindo base comercial (ex: Olist E-Commerce) para banco PostgreSQL modelado em **Star Schema**.
-- [ ] Medidas DAX de negócio: Faturamento Bruto/Líquido, Ticket Médio, YoY (`SAMEPERIODLASTYEAR`), MoM, YTD e **Curva ABC / Pareto**.
-- [ ] Dashboard publicado no Power BI Service + documentação completa seguindo o [`docs/TEMPLATE_PROJETO_BI.md`](../../docs/TEMPLATE_PROJETO_BI.md).
+- [ ] Medidas com contexto de filtro explícito.
+- [ ] Medidas com iteradores.
+- [ ] Exemplos de tabelas virtuais.
+- [ ] Modelo de DRE dinâmica.
+- [ ] Cenários de RLS estático e dinâmico.
 """,
 
-    "02-projetos-dashboards-powerbi/02-financeiro-dre-inadimplencia/README.md": """# Projeto 02 — Gestão Financeira, DRE Gerencial & Inadimplência
+    "01-etl-e-engenharia-bi/01-pipeline-python-apis/README.md": """# 01. Pipeline Python e APIs
 
-> **Objetivo:** Construir um painel financeiro corporativo com estrutura matricial de DRE (Demonstrativo do Resultado do Exercício), análise de margens, fluxo de caixa e *aging* de contas a receber.
+## Escopo
 
----
+- Dias 28–30 da trilha principal.
+- Extração de APIs REST com Requests.
+- Limpeza e transformação com Pandas.
+- Carga em PostgreSQL ou MySQL com SQLAlchemy.
 
-## 📚 Cursos da Alura Aplicados neste Projeto
-- [Power Query: transformar e preparar dados para análises no Power BI](https://cursos.alura.com.br/course/power-query-no-power-bi-limpeza-transformacao-e-preparacao-de-dados) (`COURSE-6066` • 8h)
-- [Power BI e DAX: modelagem e criação de medidas](https://cursos.alura.com.br/course/power-bi-dax-modelagem-criacao-medidas) (`COURSE-6451` • 8h)
-- [Power BI: criação e customização de dashboards executivos](https://cursos.alura.com.br/course/power-bi-criacao-customizacao-dashboards-executivos) (`COURSE-6744` • 8h)
+## Entregáveis
 
----
-
-## 🛠️ Checklist de Entrega (Dias 37–41 • 18h)
-- [ ] Modelagem de Plano de Contas Gerencial com hierarquia de grupos, subgrupos e sinalizadores de receita/despesa.
-- [ ] Medidas DAX financeiras: Receita Líquida, Custos Variáveis, Margem de Contribuição, EBITDA, Lucro Líquido e análise Vertical/Horizontal (`% AV` e `% AH`).
-- [ ] Visão de Contas a Receber e Inadimplência por faixas de atraso (*Aging List*) + documentação técnica no padrão de consultoria.
+- [ ] Script de extração com paginação e tratamento de erros.
+- [ ] Script de transformação e tipagem.
+- [ ] Script de carga em banco relacional.
+- [ ] Logs e configurações reproduzíveis.
+- [ ] Documento com dependências e execução.
 """,
 
-    "02-projetos-dashboards-powerbi/03-operacional-estoque-pricing/README.md": """# Projeto 03 — Operacional, Giro de Estoque, Pricing & Governança RLS
+    "01-etl-e-engenharia-bi/02-power-query-m-avancado/README.md": """# 02. Power Query M e Qlik Sense
 
-> **Objetivo:** Desenvolver um painel operacional para controle de estoque, cobertura, ruptura, análise de margem/pricing e aplicação de segurança de dados por perfil regional (RLS).
+## Escopo
 
----
+- Dia 31–32 da trilha principal.
+- Linguagem M no Power Query.
+- Arquitetura e modelo associativo do Qlik Sense.
+- Conexões SQL e Data Load Editor.
 
-## 📚 Cursos da Alura Aplicados neste Projeto
-- [Power BI: análises de negócio com DAX e tabelas virtuais](https://cursos.alura.com.br/course/power-bi-analises-negocio-dax-tabelas-virtuais) (`COURSE-6548` • 10h)
-- [Power BI: criação e customização de dashboards executivos](https://cursos.alura.com.br/course/power-bi-criacao-customizacao-dashboards-executivos) (`COURSE-6744` • 8h)
-- [Power BI Service: Compartilhamento, Apps e Segurança RLS](https://cursos.alura.com.br/course/power-bi-service-compartilhamento-apps-seguranca-rls) (`COURSE-6767` • 8h)
+## Entregáveis
 
----
+- [ ] Funções ou consultas M reutilizáveis.
+- [ ] Dimensão calendário gerada em M.
+- [ ] Conexão SQL documentada no Qlik Sense.
+- [ ] Dashboard comparativo no Qlik Sense.
+""",
 
-## 🛠️ Checklist de Entrega (Dias 42–45 • 18h)
-- [ ] Indicadores operacionais: Giro de Estoque, Dias de Cobertura, Produtos sem Giro (Obsoletos), Markup e Margem por Categoria/SKU.
-- [ ] Design executivo (UX/UI com layout estruturado, navegação por botões/bookmarks e *tooltips* personalizados).
-- [ ] Regras de **Row-Level Security (RLS)** configuradas e testadas por gerente regional/centro de distribuição + documentação final.
-"""
+    "02-projetos-dashboards-powerbi/01-comercial-vendas-varejo/README.md": """# Projeto 01 — Comercial e Varejo
+
+## Objetivo
+
+Entregar uma solução ponta a ponta com Python, PostgreSQL e Power BI para análise comercial, varejo e Curva ABC.
+
+## Cronograma
+
+- Dia 33: script Python para ingerir os 9 CSVs no PostgreSQL e criar tabelas fato/dimensão.
+- Dia 34: Star Schema no Power BI, dimensão calendário e medidas de faturamento, ticket médio, YoY e MoM.
+- Dia 35: Curva ABC em DAX e layout executivo no Figma/Power BI.
+- Dia 36: validação por SQL, publicação no Power BI Service e documentação técnica.
+
+## Entregáveis
+
+- [ ] Ingestão dos dados Olist ou conjunto equivalente.
+- [ ] Modelo Star Schema no PostgreSQL e no Power BI.
+- [ ] Medidas de faturamento, ticket médio, YoY, MoM e Curva ABC.
+- [ ] Dashboard executivo publicado.
+- [ ] README técnico e validação SQL dos números.
+""",
+
+    "02-projetos-dashboards-powerbi/02-financeiro-dre-inadimplencia/README.md": """# Projeto 02 — Financeiro e DRE
+
+## Objetivo
+
+Construir DRE dinâmica, margens, fluxo de caixa e análise de inadimplência.
+
+## Cronograma
+
+- Dia 37: plano de contas gerencial e base de recebíveis no SQL/Power Query M.
+- Dia 38: DRE matricial dinâmica em DAX com sinais contábeis e análise vertical/horizontal.
+- Dia 39: margens bruta, EBITDA e líquida, fluxo de caixa e aging.
+- Dia 40: design financeiro, testes de drill-down e documentação no GitHub.
+
+## Entregáveis
+
+- [ ] Plano de contas gerencial.
+- [ ] Base de recebíveis preparada.
+- [ ] DRE dinâmica em DAX.
+- [ ] Margens, fluxo de caixa e aging.
+- [ ] Dashboard publicado e documentação técnica.
+""",
+
+    "02-projetos-dashboards-powerbi/03-operacional-estoque-pricing/README.md": """# Projeto 03 — Operacional, Estoque e RLS
+
+## Objetivo
+
+Construir painel operacional de estoque, cobertura, ruptura, pricing e governança por região.
+
+## Cronograma
+
+- Dia 41: Star Schema do DataCo Supply Chain para custos, estoque e centros de distribuição.
+- Dia 42: DAX para giro de estoque, cobertura, ruptura e pricing.
+- Dia 43: implementação e validação de RLS estático ou dinâmico por região.
+- Dia 44: finalização visual, publicação e documentação completa.
+- Dia 45: revisão final do portfólio, links publicados e preparação do pitch.
+
+## Entregáveis
+
+- [ ] Modelo Star Schema de estoque e centros de distribuição.
+- [ ] Medidas de giro, cobertura e ruptura.
+- [ ] Medidas de pricing e margem.
+- [ ] RLS estático ou dinâmico validado.
+- [ ] Dashboard publicado e documentação técnica.
+""",
 }
 
 
-def main():
-    root = Path(__file__).resolve().parent
-    updated_count = 0
-    for rel_path, content in SUBREADMES.items():
-        path = root / rel_path
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content.strip() + "\n", encoding="utf-8")
-        print(f"Atualizado: {path}")
-        updated_count += 1
+def write_readme(rel_path: str, content: str, dry_run: bool) -> bool:
+    path = ROOT / rel_path
+    rendered = content.strip() + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == rendered:
+        print(f"OK: {rel_path}")
+        return False
+    if dry_run:
+        print(f"CRIAR/ATUALIZAR: {rel_path}")
+        return True
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(rendered, encoding="utf-8")
+    print(f"Atualizado: {rel_path}")
+    return True
 
-    print(f"\nConcluído! {updated_count} arquivos README.md atualizados com sucesso.")
+
+def prune_orphan_readmes(expected: set[str], dry_run: bool) -> int:
+    removed = 0
+    for managed_root in MANAGED_ROOTS:
+        root = ROOT / managed_root
+        if not root.exists():
+            continue
+        for path in root.rglob("README.md"):
+            rel_path = path.relative_to(ROOT).as_posix()
+            if rel_path not in expected:
+                if dry_run:
+                    print(f"REMOVER ÓRFÃO: {rel_path}")
+                else:
+                    path.unlink()
+                    print(f"Removido: {rel_path}")
+                removed += 1
+    return removed
+
+
+def prune_empty_directories(dry_run: bool) -> int:
+    removed = 0
+    for managed_root in MANAGED_ROOTS:
+        root = ROOT / managed_root
+        if not root.exists():
+            continue
+        directories = sorted(
+            (path for path in root.rglob("*") if path.is_dir()),
+            key=lambda path: len(path.parts),
+            reverse=True,
+        )
+        for directory in directories:
+            try:
+                has_entries = any(directory.iterdir())
+            except (FileNotFoundError, PermissionError):
+                continue
+            if not has_entries:
+                if dry_run:
+                    print(f"REMOVER PASTA VAZIA: {directory.relative_to(ROOT).as_posix()}")
+                else:
+                    directory.rmdir()
+                    print(f"Removida pasta vazia: {directory.relative_to(ROOT).as_posix()}")
+                removed += 1
+    return removed
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Regenera a estrutura de pastas e READMEs alinhada ao cronograma principal."
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Mostra as alterações sem criar, atualizar ou remover arquivos.",
+    )
+    parser.add_argument(
+        "--no-prune",
+        action="store_false",
+        dest="prune",
+        help="Mantém READMEs órfãos e pastas vazias dentro das áreas gerenciadas.",
+    )
+    parser.set_defaults(prune=True)
+    args = parser.parse_args()
+
+    readmes = {**MAIN_READMES, **SUB_READMES}
+    expected = set(readmes)
+    changed = 0
+
+    for rel_path, content in readmes.items():
+        changed += write_readme(rel_path, content, args.dry_run)
+
+    removed = 0
+    if args.prune:
+        removed = prune_orphan_readmes(expected, args.dry_run)
+        removed += prune_empty_directories(args.dry_run)
+
+    if args.dry_run:
+        print(f"\nPrévia concluída: {changed} alteração(ões), {removed} remoção(ões).")
+    else:
+        print(f"\nConcluído: {changed} README(s) criado(s)/atualizado(s).")
+        if args.prune:
+            print(f"{removed} README(s)/pasta(s) vazio(s) removido(s).")
 
 
 if __name__ == "__main__":
