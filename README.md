@@ -23,6 +23,7 @@
 
 - **Stack Principal:** PostgreSQL, MySQL, SQL Server, Python (Requests, Pandas, SQLAlchemy), Microsoft Power BI (DAX Avançado, Linguagem M, Service), Qlik Sense e RLS.
 - **Ambiente Linux + Power BI:** Execução de scripts e bancos via Docker/Linux, com prototipação no Figma e Power BI Desktop via Máquina Virtual Windows leve (KVM/Virt-Manager ou `dockurr/windows`).
+- **Guia de configuração:** [Windows em VM Linux para usar o Power BI](./docs/guia-vm-windows-power-bi.md).
 
 ---
 
