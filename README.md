@@ -62,7 +62,7 @@
 
 - **Dia 1 (4h):** `[DSA]` Cap. 01 (Introdução e Conceitos BI/DS) + Cap. 02 (Instalação, Interface e início do _Lab 1: Vendas Globais_) - [x]
 - **Dia 2 (4h):** `[DSA]` Cap. 02 (Conclusão do _Lab 1: Filtros, Segmentação e Estilização_) - [x]
-- **Dia 3 (4h):** `[DSA]` Cap. 03 (Modelagem, Cardinalidade 1:_, 1:1, _:* e início do *Lab 2: Vendas e Margem\*) - [ ]
+- **Dia 3 (4h):** `[DSA]` Cap. 03 (Modelagem, Cardinalidade 1:_, 1:1, _:* e início do *Lab 2: Vendas e Margem\*) - [x]
 - **Dia 4 (4h):** `[DSA]` Cap. 03 (Conclusão do _Lab 2: M vs DAX, Waterfall, Treemap, KPI, Coluna Calculada e Margem_) - [ ]
 - **Dia 5 (4h):** `[DSA]` Cap. 04 (KPIs de Marketing + _Mini-Projeto 1_: Visão Cliente, Outliers, Medidas e Árvore Hierárquica) - [ ]
 - **Dia 6 (4h):** `[DSA]` Cap. 04 (Conclusão do _Mini-Projeto 1_: Campanhas de Marketing, Padrão por PDV e Formatação) - [ ]
