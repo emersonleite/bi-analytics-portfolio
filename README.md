@@ -7,18 +7,16 @@
 ## 📊 Progresso Geral da Trilha
 
 <!-- PROGRESS_START -->
+**Progresso Total:** `9%` (`16 / 180h` concluídas • `3 / 46` tarefas)
 
-**Progresso Total:** `5%` (`9 / 180h` concluídas • `1 / 46` tarefas)
+`[███░░░░░░░░░░░░░░░░░░░░░░░░░░░] 9%`
 
-`[█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 5%`
-
-| Fase       | Escopo                                                  | Carga Horária |  Previsão  | Status |
-| :--------- | :------------------------------------------------------ | :-----------: | :--------: | :----: |
-| **Fase 1** | Power BI Core, DAX & Analytics (`[DSA]` — 20 Capítulos) |      72h      | Dias 1–18  |  `1%`  |
-| **Fase 2** | Modelagem Dimensional & SQL Analítico (`[Externo]`)     |      24h      | Dias 19–24 | `33%`  |
-| **Fase 3** | DAX Avançado, RLS, Python ETL & Qlik (`[Externo]`)      |      30h      | Dias 25–32 |  `0%`  |
-| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos    |      54h      | Dias 33–45 |  `0%`  |
-
+| Fase | Escopo | Carga Horária | Previsão | Status |
+| :--- | :--- | :---: | :---: | :---: |
+| **Fase 1** | Power BI Core, DAX & Analytics (`[DSA]` — 20 Capítulos) | 72h | Dias 1–18 | `11%` |
+| **Fase 2** | Modelagem Dimensional & SQL Analítico (`[Externo]`) | 24h | Dias 19–24 | `33%` |
+| **Fase 3** | DAX Avançado, RLS, Python ETL & Qlik (`[Externo]`) | 30h | Dias 25–32 | `0%` |
+| **Fase 4** | Construção, Publicação & Documentação dos 3 Projetos | 54h | Dias 33–45 | `0%` |
 <!-- PROGRESS_END -->
 
 ## 🖥️ Ambiente & Arquitetura Resumida
