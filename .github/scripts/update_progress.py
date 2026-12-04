@@ -76,8 +76,11 @@ def main():
     overall_pct = round((total_done_hours / total_all_hours) * 100) if total_all_hours else 0
     bar = make_bar(overall_pct)
 
-    def format_hours(value: float) -> str:
-        return str(int(value)) if value.is_integer() else str(value).rstrip("0").rstrip(".")
+    def format_hours(value: int | float) -> str:
+        numeric_value = float(value)
+        if numeric_value.is_integer():
+            return str(int(numeric_value))
+        return str(numeric_value).rstrip("0").rstrip(".")
 
     done_hours_text = format_hours(total_done_hours)
     all_hours_text = format_hours(total_all_hours)
