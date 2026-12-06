@@ -58,7 +58,7 @@
 
 ### Fase 1: Power BI Core, DAX & Analytics — `[DSA]` (72h)
 
-> **Fonte:** [Data Science Academy — Microsoft Power BI Para Business Intelligence e Data Science](https://datascienceacademy.com.br)
+> **Fonte:** [Data Science Academy — Microsoft Power BI Para Business Intelligence e Data Science](https://datascienceacademy.com.br). [Lista detalhada dos 20 capítulos e aulas](./docs/power-bi-dsa-trilha.md).
 
 - **Dia 1 (4h):** `[DSA]` Cap. 01 (Introdução e Conceitos BI/DS) + Cap. 02 (Instalação, Interface e início do _Lab 1: Vendas Globais_) - [x]
 - **Dia 2 (4h):** `[DSA]` Cap. 02 (Conclusão do _Lab 1: Filtros, Segmentação e Estilização_) - [x]
@@ -66,7 +66,7 @@
 - **Dia 4 (4h):** `[DSA]` Cap. 03 (Conclusão do _Lab 2: M vs DAX, Waterfall, Treemap, KPI, Coluna Calculada e Margem_) - [x]
 - **Dia 5 (4h):** `[DSA]` Cap. 04 (KPIs de Marketing + _Mini-Projeto 1_: Visão Cliente, Outliers, Medidas e Árvore Hierárquica) - [x]
 - **Dia 6 (4h):** `[DSA]` Cap. 04 (Conclusão do _Mini-Projeto 1_: Campanhas de Marketing, Padrão por PDV e Formatação) - [x]
-- **Dia 7 (4h):** `[DSA]` Cap. 05 (KPIs Comerciais + _Mini-Projeto 2_: Performance de Vendas, Narrativa Inteligente, Influenciadores e Menu) - [ ]
+- **Dia 7 (4h):** `[DSA]` Cap. 05 (KPIs Comerciais + _Mini-Projeto 2_: Performance de Vendas, Narrativa Inteligente, Influenciadores e Menu) - [x]
 - **Dia 8 (4h):** `[DSA]` Cap. 06 (KPIs de RH + _Mini-Projeto 3_: Tabela de Medidas, `CALCULATE`, `DIVIDE`, `AVERAGE` e Design com Transparência) - [ ]
 - **Dia 9 (4h):** `[DSA]` Cap. 07 (KPIs de Logística + _Mini-Projeto 4_: Debug de Dashboard, Alteração de Fonte e Medidas de Entrega) - [ ]
 - **Dia 10 (4h):** `[DSA]` Cap. 07 (Conclusão do _Mini-Projeto 4_: Top 5 Vendedores, Atrasos, Rating e Filtro via Medida DAX) - [ ]
@@ -75,7 +75,7 @@
 - **Dia 13 (4h):** `[DSA]` Cap. 10 (Mercado de Ações + _Mini-Projeto 6_: Time Intelligence, Variação MoM e Narrativa Inteligente) - [ ]
 - **Dia 14 (4h):** `[DSA]` Cap. 11 (Estatística Fundamental, Quiz Estatístico e Exercícios de Medidas de Posição e Dispersão) - [ ]
 - **Dia 15 (4h):** `[DSA]` Cap. 12 (Limpeza de Dados, Duplicatas, Valores Ausentes e Outliers — _Lab 4_) + Cap. 13 (Engenharia de Atributos em Linguagem M — _Lab 5_) - [ ]
-- **Dia 16 (4h):** `[DSA]` Cap. 14 (_Lab 6_: ODBC e Extração de Bancos de Dados) + Cap. 15 (_Fast-track_ SQL Analytics e Consulta Nativa no Power BI) - [ ]
+- **Dia 16 (4h):** `[DSA]` Cap. 14 (_Lab 6_: conexão ODBC e extração com SQL no Power BI) + Cap. 15 (**SQL Analytics**: `SELECT`, `LIMIT`, `DISTINCT`, `WHERE`, operadores, `BETWEEN`, `LIKE`, `IN`, `ORDER BY`, agregações (`MIN`, `MAX`, `AVG`, `COUNT`, `SUM`), `GROUP BY`, `JOIN`, `INSERT`, `UPDATE`, `DELETE` e consulta SQL no Power BI) - [ ]
 - **Dia 17 (4h):** `[DSA]` Cap. 16 (_Lab 7_: Machine Learning com Python/Jupyter para Segmentação de Clientes e Publicação Online) - [ ]
 - **Dia 18 (4h):** `[DSA]` Cap. 17 (_Lab 8_: Detecção de Anomalias em R) + Cap. 18 (_Lab 9_: Séries Temporais) + Cap. 19 (_Lab 10_: Power Platform) + Cap. 20 (Avaliação Final e Certificado) - [ ]
 
@@ -84,6 +84,8 @@
 ### Fase 2: Modelagem Dimensional & SQL Analítico — `[Externo]` (24h)
 
 > **Fontes:** Livro _The Data Warehouse Toolkit_ (Ralph Kimball) • [Cursos Gratuitos DSA (SQL)](https://datascienceacademy.com.br) • [HackerRank SQL](https://hackerrank.com)
+>
+> **Continuidade do SQL:** o Cap. 15 da `[DSA]` cobre os fundamentos listados no Dia 16. Esta fase é um aprofundamento externo em CTEs, subqueries analíticas e _window functions_ — não substitui nem representa aulas do módulo da DSA.
 
 - **Concluído (8h):** `[Alura]` Modelagem de dados: desenvolvendo o modelo lógico (`COURSE-3809`) - [x]
 - **Dia 19 (4h):** `[Externo]` Modelagem Dimensional: Fato, Dimensão, Granularidade e _Star Schema_ vs _Snowflake_ — _Fonte: Livro The Data Warehouse Toolkit (Cap. 1)_ - [ ]

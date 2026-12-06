@@ -11,7 +11,9 @@ Consulte [`docs/power-bi-dsa-trilha.md`](../../docs/power-bi-dsa-trilha.md) para
 - Dias 1–4: instalação, interface, modelagem e DAX básico.
 - Dias 5–10: mini-projetos de marketing, comercial, RH, logística e finanças.
 - Dias 11–13: contabilidade e mercado de ações.
-- Dias 14–16: estatística, limpeza, Linguagem M, bancos de dados e SQL Analytics.
+- Dia 14: estatística e medidas de posição/dispersão (Cap. 11).
+- Dia 15: limpeza de dados (Cap. 12) e engenharia de atributos em Linguagem M (Cap. 13).
+- Dia 16: conexão com bancos via ODBC (Cap. 14) e SQL Analytics da DSA (Cap. 15): `SELECT`, filtros, ordenação, agregações, `GROUP BY`, `JOIN`, operações de escrita e consulta no Power BI.
 - Dias 17–18: Machine Learning, detecção de anomalias, séries temporais e Power Platform.
 
 ## Evidências
