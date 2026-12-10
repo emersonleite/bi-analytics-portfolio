@@ -1,0 +1,42 @@
+table Capítulos
+	lineageTag: a8f84f30-3ca1-406c-b09c-f6e6548b0ec3
+
+	measure TotalEmSegundos
+		lineageTag: 8dbdd63b-0cca-4219-8078-af975e3d86af
+
+	column capitulo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3015cad7-1e7f-4e0e-b5d5-d8587dbccd97
+		summarizeBy: none
+		sourceColumn: capitulo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		lineageTag: aa0f242d-e26d-4f56-838a-8b21cee532b1
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Capítulos = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\emers\OneDrive\Desktop\Power BI DSA\Curso\playlist-duration.xlsx"), null, false),
+				    capitulo_sheet = Fonte{[Item="capitulo",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(capitulo_sheet, List.Select(Table.ColumnNames(capitulo_sheet), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(capitulo_sheet, _))) otherwise true)),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Outras Colunas Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"capitulo_id", Int64.Type}, {"Descrição", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

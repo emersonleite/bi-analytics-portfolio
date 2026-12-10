@@ -1,0 +1,4 @@
+relationship AutoDetected_04de4d68-b519-4141-8797-423bddba1134
+	fromColumn: Playlist.capitulo_id
+	toColumn: Capítulos.capitulo_id
+

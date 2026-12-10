@@ -1,0 +1,142 @@
+table Vendas
+	lineageTag: d0c12981-56ca-443d-8881-2abc80d13118
+
+	column ID-Produto
+		dataType: string
+		lineageTag: 2749748a-5201-4828-84b3-0ef40450a43c
+		summarizeBy: none
+		sourceColumn: ID-Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 7ddddba1-a5d9-4bcd-83c4-26b588bef9e4
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: e3e4c02d-843d-4b68-bdc3-6823904a1fe9
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 6d37909f-ab82-4aea-9d90-66d25e15fc89
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fabricantes
+		dataType: string
+		lineageTag: 3ee57722-4973-4335-ab38-c2c513945cfc
+		summarizeBy: none
+		sourceColumn: Fabricantes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loja
+		dataType: string
+		lineageTag: 118a8950-d15d-4b36-8c17-ef526d270474
+		summarizeBy: none
+		sourceColumn: Loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: a77dc5e4-0ff8-4393-97b1-eeeaf4811273
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 7ef9de51-cb73-4389-8518-56ddf9f7fb1f
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendedor
+		dataType: string
+		lineageTag: 495d991f-6f4b-49f3-bd1c-75873298aa4c
+		summarizeBy: none
+		sourceColumn: Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID-Vendedor
+		dataType: int64
+		formatString: 0
+		lineageTag: 00b1fd2e-9181-4f94-a28c-a46abd306243
+		summarizeBy: sum
+		sourceColumn: ID-Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Comissão (Percentual)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb626d1-b8f8-4d56-8643-b4b6e9d15226
+		summarizeBy: sum
+		sourceColumn: Comissão (Percentual)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Venda'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6eccc135-90e2-4bae-b786-22e65c6ee995
+		summarizeBy: none
+		sourceColumn: Data Venda
+
+		variation Variação
+			isDefault
+			relationship: b770abf9-473e-431e-ba8b-b3d14dbebd8e
+			defaultHierarchy: LocalDateTable_30e0f2a6-6bd8-4acf-a137-a1b845469ed2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ValorVenda
+		dataType: double
+		lineageTag: 464055de-1867-4bdd-9605-9dc8acb7d37c
+		summarizeBy: sum
+		sourceColumn: ValorVenda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Custo
+		dataType: int64
+		formatString: 0
+		lineageTag: 77df44ca-e80b-4654-a2f5-40f754b8a5c0
+		summarizeBy: sum
+		sourceColumn: Custo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\emers\OneDrive\Desktop\Power BI DSA\Cap05\Dados_Comerciais.xlsx"), null, true),
+				    Vendas_Sheet = Fonte{[Item="Vendas",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Vendas_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID-Produto", type text}, {"Produto", type text}, {"Categoria", type text}, {"Segmento", type text}, {"Fabricante", type text}, {"Loja", type text}, {"Cidade", type text}, {"Estado", type text}, {"Vendedor", type text}, {"ID-Vendedor", Int64.Type}, {"Comissão (Percentual)", Int64.Type}, {"Data Venda", type date}, {"ValorVenda", type number}, {"Custo", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Fabricante", "Fabricantes"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

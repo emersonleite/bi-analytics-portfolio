@@ -1,0 +1,5 @@
+relationship b770abf9-473e-431e-ba8b-b3d14dbebd8e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Vendas.'Data Venda'
+	toColumn: LocalDateTable_30e0f2a6-6bd8-4acf-a137-a1b845469ed2.Date
+

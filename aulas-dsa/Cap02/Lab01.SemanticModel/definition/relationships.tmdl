@@ -1,0 +1,5 @@
+relationship 0250e756-d035-4a67-86fe-cb91ddcb1495
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dataset.Data_Pedido
+	toColumn: LocalDateTable_b25b720f-0314-4451-98f6-fbd09197007c.Date
+

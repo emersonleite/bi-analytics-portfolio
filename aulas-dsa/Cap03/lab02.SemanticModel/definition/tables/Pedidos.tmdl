@@ -1,0 +1,75 @@
+table Pedidos
+	lineageTag: 8864b11b-fa58-48ce-b775-8240f157ee39
+
+	column 'ID Pedido'
+		dataType: string
+		lineageTag: 108164b6-6458-4d03-862c-33934aa8d8d9
+		summarizeBy: none
+		sourceColumn: ID Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Pedido'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0de8f2c4-5725-452a-9046-7b8147b44e77
+		summarizeBy: none
+		sourceColumn: Data Pedido
+
+		variation Variação
+			isDefault
+			relationship: 59eda87d-b58c-4412-9ebf-8e193f9b70e7
+			defaultHierarchy: LocalDateTable_8567846a-0f40-4186-81b5-4d4ec896a68f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Envio'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 22b25790-6479-4394-985e-d6b33c3aed6e
+		summarizeBy: none
+		sourceColumn: Data Envio
+
+		variation Variação
+			isDefault
+			relationship: 12cb7ec0-d4ef-4c35-82f6-cf0746c51308
+			defaultHierarchy: LocalDateTable_9bc386bb-ba89-4830-9b88-a50a14ca66dc.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Modo Envio'
+		dataType: string
+		lineageTag: c1006546-de3b-4d2e-80bd-65e455173159
+		summarizeBy: none
+		sourceColumn: Modo Envio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioridade Pedido'
+		dataType: string
+		lineageTag: 4a7ec200-7a6e-43b3-acd1-3def2f5fe13d
+		summarizeBy: none
+		sourceColumn: Prioridade Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pedidos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\emers\OneDrive\Desktop\Power BI DSA\Cap03\Pedidos.csv"),[Delimiter=";", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Pedido", type text}, {"Data Pedido", type date}, {"Data Envio", type date}, {"Modo Envio", type text}, {"Prioridade Pedido", type text}}),
+				    #"Texto Aparado" = Table.TransformColumns(#"Tipo Alterado",{{"ID Pedido", Text.Trim, type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Texto Aparado")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

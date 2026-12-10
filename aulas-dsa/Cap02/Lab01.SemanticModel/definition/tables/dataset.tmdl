@@ -1,0 +1,146 @@
+table dataset
+	lineageTag: abbf429c-9b29-46ab-a87b-1b165556dc3d
+
+	column ID_Pedido
+		dataType: string
+		lineageTag: bd5653a3-a452-45a2-b610-05b380baba50
+		summarizeBy: none
+		sourceColumn: ID_Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Pedido
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a8beb1bc-e8cf-4867-bff6-a417737a29cd
+		summarizeBy: none
+		sourceColumn: Data_Pedido
+
+		variation Variação
+			isDefault
+			relationship: 0250e756-d035-4a67-86fe-cb91ddcb1495
+			defaultHierarchy: LocalDateTable_b25b720f-0314-4451-98f6-fbd09197007c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_Cliente
+		dataType: string
+		lineageTag: d8c6560f-28f0-437a-bfb0-ca16cf92c613
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 5cb2995a-c5ec-4744-b7f5-2c9a494a8705
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regiao
+		dataType: string
+		lineageTag: 1802ae5a-9230-4f20-a62b-9c8e87338f40
+		summarizeBy: none
+		sourceColumn: Regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pais
+		dataType: string
+		lineageTag: 6c563ee8-b900-4694-94df-5f2d81391243
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 498bd528-873d-49b5-ac20-4a672f572ebb
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: cd8d6260-2241-481a-9314-9d0e9c11f19d
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCategoria
+		dataType: string
+		lineageTag: de5ce040-293c-4248-988b-5f31fce351cf
+		summarizeBy: none
+		sourceColumn: SubCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Vendas
+		dataType: double
+		lineageTag: 22bffd35-9ade-42cd-8656-931430309ae8
+		summarizeBy: sum
+		sourceColumn: Total_Vendas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 55ada19b-b9f6-48d4-94d4-672aa49019d7
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desconto
+		dataType: double
+		lineageTag: 563406a0-9617-415b-9d61-fdcdd01c563d
+		summarizeBy: sum
+		sourceColumn: Desconto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lucro
+		dataType: double
+		lineageTag: a9c528aa-8a86-4026-9e27-42805e5a3485
+		summarizeBy: sum
+		sourceColumn: Lucro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Prioridade
+		dataType: string
+		lineageTag: c034a7d3-1af1-435d-8d5a-d75849a2b7aa
+		summarizeBy: none
+		sourceColumn: Prioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dataset = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\emers\OneDrive\Desktop\Power BI DSA\Cap02\Lab01\dataset.csv"),[Delimiter=";", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID_Pedido", type text}, {"Data_Pedido", type date}, {"ID_Cliente", type text}, {"Segmento", type text}, {"Regiao", type text}, {"Pais", type text}, {"Product ID", type text}, {"Categoria", type text}, {"SubCategoria", type text}, {"Total_Vendas", type number}, {"Quantidade", Int64.Type}, {"Desconto", type number}, {"Lucro", type number}, {"Prioridade", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,21 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DadosMarketing"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DadosMarketing
+ref table DateTableTemplate_35128799-f772-4b8b-bf61-f56ca2aca61c
+ref table LocalDateTable_dfe8d7f1-5857-48f7-9a09-e5174dae14bc
+
+ref cultureInfo pt-BR
+

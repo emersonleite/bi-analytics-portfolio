@@ -1,0 +1,92 @@
+table Playlist
+	lineageTag: cfc7067e-e916-4040-90ac-4b93da99eea9
+
+	column Vídeo
+		dataType: int64
+		formatString: 0
+		lineageTag: bcb1579c-634f-48e2-a512-c4ce0baa873a
+		summarizeBy: sum
+		sourceColumn: Vídeo
+
+		annotation SummarizationSetBy = Automatic
+
+	column capitulo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 06891b65-ccbd-410a-8323-7fea95ef8b01
+		summarizeBy: none
+		sourceColumn: capitulo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Título
+		dataType: string
+		lineageTag: 4ea83d32-776c-420a-a7f5-0b8b668c75a7
+		summarizeBy: none
+		sourceColumn: Título
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal
+		dataType: string
+		lineageTag: 650fb143-958b-4738-9547-69f244e30ed1
+		summarizeBy: none
+		sourceColumn: Canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duração
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: c2798f6e-9f7b-4d8d-b6f1-ecd03d6d723b
+		summarizeBy: none
+		sourceColumn: Duração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Duração (segundos)'
+		dataType: int64
+		formatString: 0
+		lineageTag: cd5a7d98-246e-4174-99e1-5a1673a20fd9
+		summarizeBy: sum
+		sourceColumn: Duração (segundos)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Link
+		dataType: string
+		lineageTag: 9de7da91-27ed-49c8-a85d-36381e02542d
+		summarizeBy: none
+		sourceColumn: Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuracaoMinutos = ROUND( DIVIDE(Playlist[Duração (segundos)], 60),2)
+		lineageTag: c1bd69d9-b13a-4bf1-ab59-e419a92a96ca
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Playlist = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\emers\OneDrive\Desktop\Power BI DSA\Curso\playlist-duration.xlsx"), null, false),
+				    Playlist_sheet = Fonte{[Item="Playlist",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Linhas Inferiores Removidas" = Table.RemoveLastN(Playlist_sheet, each try List.IsEmpty(List.Skip(FilterNullAndWhitespace(Record.FieldValues(_)), 1)) otherwise false),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Inferiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Vídeo", Int64.Type}, {"capitulo_id", Int64.Type}, {"Título", type text}, {"Canal", type text}, {"Duração", type time}, {"Duração (segundos)", Int64.Type}, {"Link", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,22 @@
+relationship 59eda87d-b58c-4412-9ebf-8e193f9b70e7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pedidos.'Data Pedido'
+	toColumn: LocalDateTable_8567846a-0f40-4186-81b5-4d4ec896a68f.Date
+
+relationship 12cb7ec0-d4ef-4c35-82f6-cf0746c51308
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pedidos.'Data Envio'
+	toColumn: LocalDateTable_9bc386bb-ba89-4830-9b88-a50a14ca66dc.Date
+
+relationship AutoDetected_8e33f579-fc0f-45c5-8b9b-4445420fa050
+	fromColumn: Vendas.Cliente
+	toColumn: Clientes.'ID Cliente'
+
+relationship b08b57da-e2e5-9cd0-72b1-f4c018122666
+	fromColumn: Vendas.Produto
+	toColumn: Produtos.'ID Produto'
+
+relationship 38429a4b-5424-ede0-36ff-c1482170594d
+	fromColumn: Vendas.Pedido
+	toColumn: Pedidos.'ID Pedido'
+
