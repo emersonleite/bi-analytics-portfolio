@@ -1,2 +1,9 @@
 -- SQLite
-SELECT * FROM TB_DSA_CLIENTES WHERE ID_CLIENTE = 'AA-10315';
+
+SELECT * FROM tb_dsa_clientes;
+
+SELECT ID_CLIENTE, Cidade from tb_dsa_clientes;
+
+SELECT * FROM tb_dsa_clientes LIMIT 10;
+
+SELECT DISTINCT Segmento FROM tb_dsa_clientes;
